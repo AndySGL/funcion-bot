@@ -1,0 +1,52 @@
+import discord
+import random
+from discord.ext import commands
+
+# Configuración
+intents = discord.Intents.default()
+intents.message_content = True
+
+bot = commands.Bot(command_prefix='$', intents=intents)
+
+# Memes de programación
+memes_programacion = [
+    "images/mem1.jpeg",
+    "images/mem2.jpeg",
+    "images/mem3.jpeg",
+    "images/mem4.jpeg"
+]
+
+# Memes normales
+memes_normales = [
+    "images/mem5.webp",
+    "images/mem6.jpg"
+]
+
+# Todos los memes
+todos_los_memes = memes_programacion + memes_normales
+
+@bot.event
+async def on_ready():
+    print(f'Ha iniciado sesión como {bot.user}')
+
+# Meme aleatorio
+@bot.command()
+async def mem(ctx):
+    meme = random.choice(todos_los_memes)
+    await ctx.send(file=discord.File(meme))
+
+# Meme de programación
+@bot.command()
+async def memprog(ctx):
+    meme = random.choice(memes_programacion)
+    await ctx.send("Meme de programación")
+    await ctx.send(file=discord.File(meme))
+
+# Meme normal
+@bot.command()
+async def memnormal(ctx):
+    meme = random.choice(memes_normales)
+    await ctx.send("Meme normal")
+    await ctx.send(file=discord.File(meme))
+
+bot.run("tu token")
